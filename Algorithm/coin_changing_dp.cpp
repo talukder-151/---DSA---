@@ -28,9 +28,9 @@ int coinChange(int coins[], int n, int amount) {
 
 int main() {
 
-    int coins[] = {1, 2, 5};
-    int n = 3;
-    int amount = 11;
+    int coins[] = {1, 2, 5, 8};
+    int n = 4;
+    int amount = 10;
 
     cout << "Minimum coins needed: "
          << coinChange(coins, n, amount);
