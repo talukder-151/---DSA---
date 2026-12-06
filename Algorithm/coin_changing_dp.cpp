@@ -1,16 +1,23 @@
-#include <bits/stdc++.h>
+
+#include <iostream>
+#include <climits>
 using namespace std;
 
-int coinChange(vector<int>& coins, int amount) {
-    vector<int> dp(amount + 1, INT_MAX);
+int coinChange(int coins[], int n, int amount) {
+
+    int dp[amount + 1];
+
+    for (int i = 0; i <= amount; i++) {
+        dp[i] = INT_MAX;
+    }
 
     dp[0] = 0;
 
     for (int i = 1; i <= amount; i++) {
-        for (int coin : coins) {
+        for (int j = 0; j < n; j++) {
 
-            if (coin <= i && dp[i - coin] != INT_MAX) {
-                dp[i] = min(dp[i], dp[i - coin] + 1);
+            if (coins[j] <= i && dp[i - coins[j]] != INT_MAX) {
+                dp[i] = min(dp[i], dp[i - coins[j]] + 1);
             }
 
         }
@@ -20,11 +27,13 @@ int coinChange(vector<int>& coins, int amount) {
 }
 
 int main() {
-    vector<int> coins = {1, 2, 5};
+
+    int coins[] = {1, 2, 5};
+    int n = 3;
     int amount = 11;
 
     cout << "Minimum coins needed: "
-         << coinChange(coins, amount) << endl;
+         << coinChange(coins, n, amount);
 
     return 0;
 }
